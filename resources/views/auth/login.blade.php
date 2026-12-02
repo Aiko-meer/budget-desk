@@ -84,7 +84,7 @@
 
                     <div>
                         <label class="label" for="email">Email</label>
-                        <input class="input" type="email" id="email" name="email" value="{{ old('email', 'me@budgetdesk.local') }}" required autofocus autocomplete="username">
+                        <input class="input" type="email" id="email" name="email" value="{{ old('email', env('SEED_EMAIL', '')) }}" required autofocus autocomplete="username">
                         @error('email')
                             <p class="mt-1.5 text-xs text-rose-500">{{ $message }}</p>
                         @enderror
@@ -111,7 +111,7 @@
 
                 @if (app()->environment('local'))
                     <p class="mt-6 rounded-xl border border-slate-200/70 bg-slate-50/70 px-3 py-2 text-[11px] text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400">
-                        Local demo login: <span class="font-semibold text-slate-700 dark:text-slate-200">me@budgetdesk.local</span> / <span class="font-semibold text-slate-700 dark:text-slate-200">password</span>
+                        Private local account. Sign in with your personal email and password.
                     </p>
                 @endif
 

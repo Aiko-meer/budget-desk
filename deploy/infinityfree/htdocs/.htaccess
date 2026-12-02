@@ -1,0 +1,16 @@
+# InfinityFree web root. The Laravel application lives in this folder,
+# but every public request is served from ./public.
+Options -Indexes
+DirectoryIndex public/index.php
+
+# Never expose application source, secrets, or the SQL files.
+RedirectMatch 404 (?i)^/(app|bootstrap|config|database|docs|resources|routes|storage|tests|vendor)(/|$)
+RedirectMatch 404 (?i)/(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|README\.md|AGENTS\.md|DEPLOY.*)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Send every request that is not already inside /public through it.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

@@ -38,6 +38,7 @@
             ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard'],
             ['route' => 'expenses', 'label' => 'Expenses', 'icon' => 'expenses'],
             ['route' => 'paydays', 'label' => 'Paydays', 'icon' => 'paydays'],
+            ['route' => 'income', 'label' => 'Other income', 'icon' => 'trend-up'],
             ['route' => 'bills', 'label' => 'Bills', 'icon' => 'bills'],
             ['route' => 'budgets', 'label' => 'Budgets', 'icon' => 'budgets'],
             ['route' => 'savings', 'label' => 'Savings', 'icon' => 'savings'],

@@ -11,7 +11,7 @@ A Laravel web app that answers four questions every day:
 3. **How much should I move to savings from this 15-day salary?**
 4. **How much is in each bank account and each savings goal?**
 
-Core modules: dashboard, expenses, paydays (15th & end of month), monthly budgets, recurring bills, savings goals and contributions, bank accounts and transfers, reports, settings.
+Core modules: dashboard, expenses, paydays (15th & end of month), other income, monthly budgets, recurring bills, savings goals and contributions, bank accounts and transfers, reports, settings.
 
 ---
 
@@ -79,6 +79,7 @@ For each payday, compute in this order:
 5. `daily_safe_spend = safe_to_spend / days_in_period`, rounded to 2 decimals.
 6. `actual_saved` = sum of transfers dated in that period **into** accounts flagged `counts_as_savings`, minus transfers **out of** savings accounts tagged to a goal in that period. Transfers between two savings accounts never count as new savings.
 7. Status: `met` if within ₱1 of target, `short` below, `ahead` above.
+8. **Other income** (freelance, commission, gifts, family support) never changes a payday's net, target, or safe-to-spend. It only adds cash to the receiving account and to calendar-month reports.
 
 **Shortfall rule:** if `net_salary − bills_due < recommended_savings`, warn:
 "Bills alone leave ₱X. Saving ₱Y would overdraw this payday. Save at most ₱X this period, or reduce a bill."
@@ -101,6 +102,7 @@ For each payday, compute in this order:
 ```
 balance = opening_balance
         + paydays deposited into this account
+        + other income received into this account
         + transfers in
         - transfers out
         - expenses paid from this account
@@ -161,6 +163,18 @@ Use these tables and columns. Timestamps and Laravel defaults are implied.
 | net_amount | decimal(12,2) | amount actually received |
 | account_id | FK accounts, restrict delete | where it was deposited |
 | notes | text nullable | |
+
+### incomes (non-salary money)
+
+| Column | Type | Notes |
+|---|---|---|
+| received_on | date, index | when the money arrived |
+| source | varchar(60) | Freelance, Commission, From parents, Gift, Refund… |
+| amount | decimal(12,2) | amount received |
+| account_id | FK accounts, restrict delete | where it was deposited |
+| note | varchar(255) nullable | optional detail |
+
+Other income adds to the receiving account and to calendar-month income reports, but it is **not** a payday: it does not create a pay period, reset the 15-day cycle, or change the savings target.
 
 ### categories
 

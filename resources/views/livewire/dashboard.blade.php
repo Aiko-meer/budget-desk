@@ -24,6 +24,9 @@
             <a href="{{ route('paydays') }}" wire:navigate class="btn-ghost">
                 <x-icon name="paydays" class="h-4 w-4" /> Log payday
             </a>
+            <a href="{{ route('income') }}" wire:navigate class="btn-ghost">
+                <x-icon name="trend-up" class="h-4 w-4" /> Other income
+            </a>
         </div>
     </div>
 
@@ -246,6 +249,17 @@
         </div>
 
         <div class="space-y-5">
+            {{-- Other income --}}
+            <section class="card rise p-5">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Other income</h2>
+                    <a href="{{ route('income') }}" wire:navigate class="text-xs font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400">Add</a>
+                </div>
+                <p class="mt-3 text-2xl font-extrabold tnum text-slate-900 dark:text-white">{{ \App\Support\Money::format($summary['other_income'], true, 0) }}</p>
+                <p class="text-xs text-slate-400">extra money this month · not salary</p>
+                <p class="mt-2 text-[10px] text-slate-400">Freelance, commissions, family support.</p>
+            </section>
+
             {{-- Accounts --}}
             <section class="card rise p-5">
                 <div class="mb-4 flex items-center justify-between">

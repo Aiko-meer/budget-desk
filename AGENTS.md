@@ -20,7 +20,7 @@ php artisan db:seed --class=DemoSeeder   # exact SPEC §8 scenario (fresh DB)
 php artisan budget:backup    # JSON snapshot -> storage/app/backups
 ```
 
-Local login: `me@budgetdesk.local` / `password` (from `.env` `SEED_EMAIL` / `SEED_PASSWORD`).
+Local login: use `SEED_EMAIL` / `SEED_PASSWORD` from `.env`.
 
 ## Money rules (do not break)
 
@@ -32,6 +32,7 @@ Local login: `me@budgetdesk.local` / `password` (from `.env` `SEED_EMAIL` / `SEE
 6. Bills due inside the pay period reduce safe-to-spend. Warn when bills leave less than the target.
 7. Transfers are the only way to move money between accounts.
 8. No destructive data operations without explicit confirmation.
+9. Other income (freelance, commission, gifts, family support) adds cash to the receiving account and monthly reports, but it is not salary: it never starts a pay period or changes a payday's savings target.
 
 ## UI
 

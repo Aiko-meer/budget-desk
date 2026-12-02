@@ -66,7 +66,7 @@ class AppPagesTest extends TestCase
     {
         $this->actingAs($this->user());
 
-        foreach (['/', '/expenses', '/paydays', '/bills', '/budgets', '/savings', '/accounts', '/reports', '/settings'] as $path) {
+        foreach (['/', '/expenses', '/paydays', '/income', '/bills', '/budgets', '/savings', '/accounts', '/reports', '/settings'] as $path) {
             $this->get($path)->assertOk();
         }
     }

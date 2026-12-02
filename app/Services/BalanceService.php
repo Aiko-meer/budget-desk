@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Account;
 use App\Models\Expense;
+use App\Models\Income;
 use App\Models\Payday;
 use App\Models\Transfer;
 use Carbon\Carbon;
@@ -18,6 +19,7 @@ class BalanceService
     {
         $accounts = Account::query()->get();
         $income = Payday::query()->selectRaw('account_id, SUM(net_amount) as total')->groupBy('account_id')->pluck('total', 'account_id');
+        $otherIncome = Income::query()->selectRaw('account_id, SUM(amount) as total')->groupBy('account_id')->pluck('total', 'account_id');
         $spending = Expense::query()->selectRaw('account_id, SUM(amount) as total')->groupBy('account_id')->pluck('total', 'account_id');
         $outgoing = Transfer::query()->selectRaw('from_account_id, SUM(amount) as total')->groupBy('from_account_id')->pluck('total', 'from_account_id');
         $incoming = Transfer::query()->selectRaw('to_account_id, SUM(amount) as total')->groupBy('to_account_id')->pluck('total', 'to_account_id');
@@ -28,6 +30,7 @@ class BalanceService
             $balances[$account->id] = round(
                 (float) $account->opening_balance
                 + (float) ($income[$account->id] ?? 0)
+                + (float) ($otherIncome[$account->id] ?? 0)
                 + (float) ($incoming[$account->id] ?? 0)
                 - (float) ($outgoing[$account->id] ?? 0)
                 - (float) ($spending[$account->id] ?? 0),
@@ -75,6 +78,16 @@ class BalanceService
                 'type' => 'income',
                 'label' => 'Salary',
                 'amount' => (float) $payday->net_amount,
+            ]);
+        }
+
+        foreach (Income::where('account_id', $account->id)->get() as $income) {
+            $rows->push([
+                'date' => $income->received_on->copy(),
+                'order' => 1,
+                'type' => 'income',
+                'label' => 'Other income · '.$income->source,
+                'amount' => (float) $income->amount,
             ]);
         }
 

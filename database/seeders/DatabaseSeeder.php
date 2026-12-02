@@ -7,6 +7,7 @@ use App\Models\Bill;
 use App\Models\Budget;
 use App\Models\Category;
 use App\Models\Expense;
+use App\Models\Income;
 use App\Models\Payday;
 use App\Models\SavingsGoal;
 use App\Models\Settings;
@@ -147,6 +148,26 @@ class DatabaseSeeder extends Seeder
         }
 
         $paydays = $paydays->sortBy('pay_date')->values();
+
+        // A little non-salary income so the Other income page has life.
+        $incomeSamples = [
+            ['days_ago' => 9, 'source' => 'Freelance', 'amount' => 4500, 'account' => 'GCash', 'note' => 'Logo design commission'],
+            ['days_ago' => 3, 'source' => 'From parents', 'amount' => 2000, 'account' => 'BPI Checking', 'note' => 'Monthly allowance'],
+            ['days_ago' => 38, 'source' => 'Commission', 'amount' => 3500, 'account' => 'BPI Checking', 'note' => 'Photo editing project'],
+        ];
+
+        foreach ($incomeSamples as $sample) {
+            $receivedOn = now()->subDays($sample['days_ago'])->startOfDay();
+
+            Income::updateOrCreate(
+                ['received_on' => $receivedOn->toDateString(), 'source' => $sample['source']],
+                [
+                    'amount' => $sample['amount'],
+                    'account_id' => $accounts[$sample['account']]->id,
+                    'note' => $sample['note'],
+                ]
+            );
+        }
 
         if (Transfer::count() === 0) {
             $emergency = SavingsGoal::where('name', 'Emergency Fund')->first();

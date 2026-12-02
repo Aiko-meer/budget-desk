@@ -34,7 +34,7 @@
                 <x-icon name="paydays" class="h-4 w-4 text-emerald-300" />
             </div>
             <p class="mt-2 text-xl font-extrabold tnum text-slate-900 dark:text-white" data-countup="{{ $summary['income'] }}" data-prefix="{{ $symbol }}" data-decimals="0">{{ \App\Support\Money::format($summary['income'], true, 0) }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">net salary received</p>
+            <p class="mt-1 text-[11px] text-slate-400">{{ \App\Support\Money::format($summary['salary'], true, 0) }} salary + {{ \App\Support\Money::format($summary['other_income'], true, 0) }} extra</p>
         </div>
         <div class="card p-4">
             <div class="flex items-center justify-between">

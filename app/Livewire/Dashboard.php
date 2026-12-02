@@ -20,6 +20,7 @@ class Dashboard extends Component
     #[On('expense-saved')]
     #[On('transfer-saved')]
     #[On('payday-saved')]
+    #[On('income-saved')]
     public function refreshDashboard(): void
     {
         // Re-render with fresh numbers.

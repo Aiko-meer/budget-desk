@@ -7,6 +7,7 @@ use App\Models\Bill;
 use App\Models\Budget;
 use App\Models\Category;
 use App\Models\Expense;
+use App\Models\Income;
 use App\Models\Payday;
 use App\Models\SavingsGoal;
 use App\Models\Settings;
@@ -35,6 +36,7 @@ class BudgetBackup extends Command
             'bills' => Bill::query()->orderBy('id')->get()->toArray(),
             'budgets' => Budget::query()->orderBy('id')->get()->toArray(),
             'paydays' => Payday::query()->orderBy('id')->get()->toArray(),
+            'incomes' => Income::query()->orderBy('id')->get()->toArray(),
             'expenses' => Expense::query()->orderBy('id')->get()->toArray(),
             'transfers' => Transfer::query()->orderBy('id')->get()->toArray(),
         ];

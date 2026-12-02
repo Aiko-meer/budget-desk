@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Budget;
 use App\Models\Category;
 use App\Models\Expense;
+use App\Models\Income;
 use App\Models\Payday;
 use App\Models\Transfer;
 use Carbon\Carbon;
@@ -20,12 +21,16 @@ class ReportService
         $start = Carbon::createFromFormat('Y-m', $month)->startOfMonth();
         $end = $start->copy()->endOfMonth();
 
-        $income = (float) Payday::whereBetween('pay_date', [$start->copy()->startOfDay(), $end->copy()->endOfDay()])->sum('net_amount');
+        $salary = (float) Payday::whereBetween('pay_date', [$start->copy()->startOfDay(), $end->copy()->endOfDay()])->sum('net_amount');
+        $otherIncome = (float) Income::whereBetween('received_on', [$start->copy()->startOfDay(), $end->copy()->endOfDay()])->sum('amount');
+        $income = $salary + $otherIncome;
         $expenses = (float) Expense::whereBetween('spent_on', [$start->copy()->startOfDay(), $end->copy()->endOfDay()])->sum('amount');
         $saved = $this->advisor->savedBetween($start, $end);
 
         return [
             'month' => $month,
+            'salary' => round($salary, 2),
+            'other_income' => round($otherIncome, 2),
             'income' => round($income, 2),
             'expenses' => round($expenses, 2),
             'saved' => round($saved, 2),
@@ -139,6 +144,16 @@ class ReportService
                 'meta' => ($transfer->fromAccount?->name ?? '—').' → '.($transfer->toAccount?->name ?? '—'),
                 'amount' => $isContribution ? 0.0 : -(float) $transfer->amount,
                 'movement' => (float) $transfer->amount,
+            ]);
+        }
+
+        foreach (Income::with('account')->latest('received_on')->limit($limit)->get() as $income) {
+            $rows->push([
+                'date' => $income->received_on->copy(),
+                'kind' => 'income',
+                'label' => $income->note ?: $income->source,
+                'meta' => 'Other income · '.($income->account?->name ?? '—'),
+                'amount' => (float) $income->amount,
             ]);
         }
 

@@ -7,6 +7,7 @@ use App\Livewire\Bills\Index as BillsIndex;
 use App\Livewire\Budgets\Index as BudgetsIndex;
 use App\Livewire\Dashboard;
 use App\Livewire\Expenses\Index as ExpensesIndex;
+use App\Livewire\Income\Index as IncomeIndex;
 use App\Livewire\Paydays\Index as PaydaysIndex;
 use App\Livewire\Reports\Index as ReportsIndex;
 use App\Livewire\Savings\Index as SavingsIndex;
@@ -24,6 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', Dashboard::class)->name('dashboard');
     Route::get('/expenses', ExpensesIndex::class)->name('expenses');
     Route::get('/paydays', PaydaysIndex::class)->name('paydays');
+    Route::get('/income', IncomeIndex::class)->name('income');
     Route::get('/bills', BillsIndex::class)->name('bills');
     Route::get('/budgets', BudgetsIndex::class)->name('budgets');
     Route::get('/savings', SavingsIndex::class)->name('savings');
